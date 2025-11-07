@@ -60,6 +60,7 @@ public class BCryptPasswordEncoder {
     }
 
     public String encode(CharSequence rawPassword) {
+        logger.info("Password encryption operation performed");
         String salt;
         if (strength > 0) {
             if (random != null) {

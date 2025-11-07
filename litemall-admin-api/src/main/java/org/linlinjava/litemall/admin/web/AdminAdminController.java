@@ -56,8 +56,12 @@ public class AdminAdminController {
             return ResponseUtil.fail(ADMIN_INVALID_NAME, "管理员名称不符合规定");
         }
         String password = admin.getPassword();
-        if (StringUtils.isEmpty(password) || password.length() < 6) {
-            return ResponseUtil.fail(ADMIN_INVALID_PASSWORD, "管理员密码长度不能小于6");
+        if (StringUtils.isEmpty(password)) {
+            return ResponseUtil.fail(ADMIN_INVALID_PASSWORD, "管理员密码不能为空");
+        }
+        // 密码强度校验
+        if (!RegexUtil.isMediumPassword(password)) {
+            return ResponseUtil.fail(ADMIN_INVALID_PASSWORD, "管理员密码强度不足，至少需要包含字母和数字，长度8-20位");
         }
         return null;
     }

@@ -247,6 +247,11 @@ public class WxAuthController {
             return ResponseUtil.badArgument();
         }
 
+        // 密码强度校验
+        if (!RegexUtil.isMediumPassword(password)) {
+            return ResponseUtil.fail(AUTH_INVALID_PASSWORD, "密码强度不足，至少需要包含字母和数字，长度8-20位");
+        }
+
         List<LitemallUser> userList = userService.queryByUsername(username);
         if (userList.size() > 0) {
             return ResponseUtil.fail(AUTH_NAME_REGISTERED, "用户名已注册");
@@ -386,6 +391,11 @@ public class WxAuthController {
 
         if (mobile == null || code == null || password == null) {
             return ResponseUtil.badArgument();
+        }
+
+        // 密码强度校验
+        if (!RegexUtil.isMediumPassword(password)) {
+            return ResponseUtil.fail(AUTH_INVALID_PASSWORD, "密码强度不足，至少需要包含字母和数字，长度8-20位");
         }
 
         //判断验证码是否正确

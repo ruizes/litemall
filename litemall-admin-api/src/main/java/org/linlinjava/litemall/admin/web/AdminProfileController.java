@@ -56,6 +56,11 @@ public class AdminProfileController {
             return ResponseUtil.badArgument();
         }
 
+        // 密码强度校验
+        if (!RegexUtil.isMediumPassword(newPassword)) {
+            return ResponseUtil.fail(ADMIN_INVALID_PASSWORD, "管理员密码强度不足，至少需要包含字母和数字，长度8-20位");
+        }
+
         Subject currentUser = SecurityUtils.getSubject();
         LitemallAdmin admin = (LitemallAdmin) currentUser.getPrincipal();
 

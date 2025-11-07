@@ -121,6 +121,24 @@ public class RegexUtil {
      */
     public static final String REGEX_NEGATIVE_FLOAT = "^-[1-9]\\d*\\.\\d*|-0\\.\\d*[1-9]\\d*$";
 
+    /**
+     * Regex of weak password.
+     * <p>length is between 6 to 20</p>
+     */
+    public static final String REGEX_WEAK_PASSWORD = "^[a-zA-Z0-9]{6,20}$";
+    /**
+     * Regex of medium password.
+     * <p>at least one letter and one number</p>
+     * <p>length is between 8 to 20</p>
+     */
+    public static final String REGEX_MEDIUM_PASSWORD = "^(?=.*[a-zA-Z])(?=.*\\d)[a-zA-Z\\d]{8,20}$";
+    /**
+     * Regex of strong password.
+     * <p>at least one uppercase letter, one lowercase letter and one number</p>
+     * <p>length is between 8 to 20</p>
+     */
+    public static final String REGEX_STRONG_PASSWORD = "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)[a-zA-Z\\d]{8,20}$";
+
     private RegexUtil() {
         throw new UnsupportedOperationException("u can't instantiate me...");
     }
@@ -240,6 +258,36 @@ public class RegexUtil {
      */
     public static boolean isIP(final CharSequence input) {
         return isMatch(REGEX_IP, input);
+    }
+
+    /**
+     * Return whether input matches regex of weak password.
+     *
+     * @param input The input.
+     * @return {@code true}: yes<br>{@code false}: no
+     */
+    public static boolean isWeakPassword(final CharSequence input) {
+        return isMatch(REGEX_WEAK_PASSWORD, input);
+    }
+
+    /**
+     * Return whether input matches regex of medium password.
+     *
+     * @param input The input.
+     * @return {@code true}: yes<br>{@code false}: no
+     */
+    public static boolean isMediumPassword(final CharSequence input) {
+        return isMatch(REGEX_MEDIUM_PASSWORD, input);
+    }
+
+    /**
+     * Return whether input matches regex of strong password.
+     *
+     * @param input The input.
+     * @return {@code true}: yes<br>{@code false}: no
+     */
+    public static boolean isStrongPassword(final CharSequence input) {
+        return isMatch(REGEX_STRONG_PASSWORD, input);
     }
 
     /**
